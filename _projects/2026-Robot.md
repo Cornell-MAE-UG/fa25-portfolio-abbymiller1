@@ -2,7 +2,7 @@
 layout: project
 title: Block-Collecting Robot
 description: Robot for a competion to collect blocks than another robot
-technologies: [Arduino, C/C++, Mechantronics]
+technologies: [Arduino, C/C++, Mechantronics, CAD]
 image: /assets/images/robot_arm_down.png
 ---
 
