@@ -9,9 +9,9 @@ image: /assets/images/robot_arm_down.png
 Robot Design and Strategy Overview:
 
 
-![Robot]({{ "/assets/images/robot_arm_up.png" | relative_url }}){:width="600px"}
+![Robot Arm Up]({{ "/assets/images/robot_arm_up.png" | relative_url }}){:width="600px"}
 Figure 2: Robot in starting configuration with L-arm up
-![Robot]({{ "/assets/images/robot_arm_down.png" | relative_url }}){:width="600px"}
+![Robot Arm Up]({{ "/assets/images/robot_arm_down.png" | relative_url }}){:width="600px"}
 Figure 2: Robot with L-arm down
 ![Robot Wiring]({{ "/assets/images/robot_wiring.png" | relative_url }}){:width="600px"}
 Figure 3: Heat Transfer Problems
