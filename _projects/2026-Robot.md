@@ -10,9 +10,9 @@ Robot Design and Strategy Overview:
 For the mechanical design of our robot, we wanted to design an arm that can scoop up blocks and hold them while turning, in addition to moving forward. To do this, we used a laser-cut acrylic frame to protect the wheels, tongue depressors for the L-arm and scorpion leg, and multiple adhesives, including duct tape, masking tape, hot glue, and super glue. The robot uses two continuous servos to drive each wheel and one continuous micro servo to control the position of the L-arm. We did not opt to use QTI, color, or sonar sensors in our final design to prevent errors with timing interrupts and faulty readings that would cause inconsistent performance. Our final code defines a drive system using motor control pins on PORTB, allowing the robot to move forward, backward, stop, and turn. It then configures Timer2 interrupts to generate a repeating 20 ms servo control signal on PD2, which controls the speed and direction of a continuous rotation micro servo. The servo motors controlling the wheels are powered by a 6V battery pack, and the Arduino is powered by a 9V battery. In the ideal performance during competition, the robot runs the main function, which initializes the motor outputs and the servo system, enables interrupts, and deploys the servo arm from vertical to touch the board. The robot then drives forward about two feet, executes the spiral collection loop six times, performs one final collection motion, and then stops completely. The spiral collection loop has the robot move forward one foot, then open the arm 30 degrees, and move forward to collect any blocks pushed in front of it. After the arm has lowered again, the robot turns 270 degrees to the left and accumulates blocks in the crux of the “L”. The blocks in the L-Arm are then kept inside the robot's perimeter and protected from being stolen.
 
 
-![Robot Arm Up]({{ "/assets/images/robot_arm_down.png" | relative_url }}){:width="400px"}
+![Robot Arm Up]({{ "/assets/images/robot_arm_down.png" | relative_url }}){:width="600px"}
 Figure 1: Robot with L-arm down
-![Robot Wiring]({{ "/assets/images/robot_wiring.png" | relative_url }}){:width="400px"}
+![Robot Wiring]({{ "/assets/images/robot_wiring.png" | relative_url }}){:width="600px"}
 Figure 2: Heat Transfer Problems
 
 Design Process Reflection:
