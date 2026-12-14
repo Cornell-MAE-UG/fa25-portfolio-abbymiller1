@@ -16,11 +16,13 @@ Experimental testing was conducted in a wind tunnel by varying the applied brake
 
 The discrepancy was likely attributed to limitations in the available low-Reynolds-number airfoil data, simplified aerodynamic assumptions, and the omission of blade-tip losses. Future design iterations should incorporate airfoil data at more representative Reynolds numbers, refine the aerodynamic model, and optimize the blade geometry to improve power production.
 
+
 ## Context
 
 The extraction of mechanical power from wind depends on the aerodynamic characteristics of the turbine blades and their operating conditions. For small-scale wind turbines, blade geometry and airfoil selection are particularly important due to the aerodynamic losses associated with low-Reynolds-number flow.
 
-The purpose of this project was to design, manufacture, and experimentally evaluate the blades of a small-scale wind turbine operating at a fixed rotational speed. The turbine was intended to operate in an environment where wind velocity follows a Weibull probability distribution with a shape parameter of $k = 5$ and a scale parameter of $c = 5$ m/s.
+The purpose of this project was to design, manufacture, and experimentally evaluate the blades of a small-scale wind turbine operating at a fixed rotational speed. The turbine was intended to operate in an environment where wind velocity follows a Weibull probability distribution with a shape parameter of k = 5 and a scale parameter of c = 5 m/s.
+
 
 ## Design Objectives
 
@@ -47,6 +49,7 @@ The blade design was subject to the following constraints:
 | Fixed operating speed | ≤ 2000 rpm |
 | Brake torque | < 0.035 N·m |
 | Maximum bending stress | < 55 MPa |
+
 
 ## Design Process and Rationale
 
@@ -122,9 +125,9 @@ Where w is the distributed aerodynamic load, R is the rotor radius, and r is the
 
 Although approximating the airfoil as a rectangular cross-section overestimates its area moment of inertia and consequently underestimates the bending stress, the large calculated factor of safety gave us confidence that the blades would withstand the expected aerodynamic loads. The final blade (Figure 1) meets the 6 in span and 2 in axial-depth limits.
 
-
 ![Final Blade Design]({{ "/assets/images/blade_geometry.png" | relative_url }}){:width="600px"}
 *Figure 1. Final Blade Design*
+
 
 ## Performance Assessment and Approach
 
@@ -136,18 +139,19 @@ We judged the design on three metrics at the design condition (5 m/s and 1,200 r
 
 | Metric | Definition | Pass criterion |
 |---|---|---|
-| Shaft power at 1,200 rpm | $P = Q\omega$ | ≥ 2.0 W |
-| Shaft torque at 1,200 rpm | Brake torque $Q$ from the calibrated brake current | ≥ 15.9 N·mm |
-| Power coefficient | $C_P = P / (\frac{1}{2}\rho A U^3)$ | ≥ 0.26 at λ ≈ 4.5 |
+| Shaft power at 1,200 rpm | P = Qω | ≥ 2.0 W |
+| Shaft torque at 1,200 rpm | Brake torque Q from the calibrated brake current | ≥ 15.9 N·mm |
+| Power coefficient | C<sub>P</sub> = P / (½ρAU³) | ≥ 0.26 at λ ≈ 4.5 |
 
 ### 2. Test Setup and Protocol
 
 The three printed blades were mounted on the standard hub in the Big Blue wind tunnel. A Placid B5Z magnetic particle brake applied the shaft torque, and LabVIEW recorded rotor speed, brake torque and the wind speed from the pitot-static tube. The test protocol was:
 
-a. Set the tunnel to 5 m/s and let the rotor reach its free-running speed with the brake off.
-b. Increase the brake current from zero toward stall in small steps, taking three LabVIEW readings at each step once the rpm settles.
-c. Stop at stall, never exceeding the 35 N·mm brake rating.
-d. Average the readings and compute power, $C_P$ and TSR to build the power curve.
+1. Set the tunnel to 5 m/s and let the rotor reach its free-running speed with the brake off.
+2. Increase the brake current from zero toward stall in small steps, taking three LabVIEW readings at each step once the rpm settles.
+3. Stop at stall, never exceeding the 35 N·mm brake rating.
+4. Average the readings and compute power, C<sub>P</sub> and TSR to build the power curve.
+
 
 ## Results and Discussion
 
@@ -159,7 +163,7 @@ The rotor reached 56–59% of each performance target, and changing the operatin
 |---|---|---|---|
 | Shaft power at 1,200 rpm | 2.0 W | 1.16 W | 58% |
 | Shaft torque at 1,200 rpm | 15.9 N·mm | 9.0 N·mm | 57% |
-| Power coefficient $C_P$ at λ ≈ 4.5 | 0.26 | 0.146 | 56% |
+| Power coefficient C<sub>P</sub> at λ ≈ 4.5 | 0.26 | 0.146 | 56% |
 | Peak power | 2.0 W at 1,200 rpm | 1.18 W at 1,374 rpm | 59% |
 | Maximum torque (at stall) | < 35 N·mm brake limit | 9.9 N·mm | Within limit |
 
@@ -179,10 +183,11 @@ Torque was 9.0 N·mm at 1,200 rpm and peaked at 9.9 N·mm just before stall (Fig
 
 ### 3. Power Coefficient
 
-$C_P$ was 0.146 at the design tip-speed ratio and peaked at 0.151 at λ ≈ 5.1 (Figure 4), or 24.6% of the Betz limit against the 44% needed for 2 W. The curve has the expected shape, with a broad maximum near the design λ and a near-linear decline to zero at λ ≈ 9.7, so the model predicted the trend correctly even though it over-predicted the size.
+C<sub>P</sub> was 0.146 at the design tip-speed ratio and peaked at 0.151 at λ ≈ 5.1 (Figure 4), or 24.6% of the Betz limit against the 44% needed for 2 W. The curve has the expected shape, with a broad maximum near the design λ and a near-linear decline to zero at λ ≈ 9.7, so the model predicted the trend correctly even though it over-predicted the size.
+
 
 ![Cp vs TSR]({{ "/assets/images/blade_CP.png" | relative_url }}){:width="600px"}
-*Figure 4. Power coefficient versus TSR. The red line marks the $C_P$ = 0.26 needed for 2 W.*
+*Figure 4. Power coefficient versus TSR. The red line marks the C<sub>P</sub> = 0.26 needed for 2 W.*
 
 ### 4. Data Quality
 
@@ -190,16 +195,17 @@ Repeated readings agreed within 1% at most brake settings and within 2.3% near s
 
 ### 5. What Worked Well
 
-Several parts of the design performed as intended. The blades survived all testing without damage, consistent with the predicted factor of safety of 10.5. The operating point was also well chosen. Power at 1,200 rpm was within 2% of the measured maximum at 1,374 rpm. Finally, the torque, power and $C_P$ curves followed the expected trends, so the underlying model captured the rotor's behavior correctly even though it over-predicted the size of the output.
+Several parts of the design performed as intended. The blades survived all testing without damage, consistent with the predicted factor of safety of 10.5. The operating point was also well chosen. Power at 1,200 rpm was within 2% of the measured maximum at 1,374 rpm. Finally, the torque, power and C<sub>P</sub> curves followed the expected trends, so the underlying model captured the rotor's behavior correctly even though it over-predicted the size of the output.
 
 ### 6. What Fell Short
 
-Power was about half the model's raw prediction (without losses) of 2.35 W ($C_P$ ≈ 0.31). The main likely cause is low-Reynolds-number losses. The blade runs at Re ≈ 16,000–28,000, but the design used a polar at Re = 50,000, where laminar separation bubbles are less severe, so the true L/D was probably well below 13. The design also had almost no margin, since the ideal $C_P$ for L/D = 13 is 0.27 against the 0.26 needed. The model was over-optimistic as well. It assumed a = 1/3 everywhere, ignored tip and hub losses, relied on an assumed 85% efficiency factor, and its 0.31 prediction exceeded the ideal ceiling. A slight tip-speed-ratio mismatch cost at most 2% more.
+Power was about half the model's raw prediction (without losses) of 2.35 W (C<sub>P</sub> ≈ 0.31). The main likely cause is low-Reynolds-number losses. The blade runs at Re ≈ 16,000–28,000, but the design used a polar at Re = 50,000, where laminar separation bubbles are less severe, so the true L/D was probably well below 13. The design also had almost no margin, since the ideal C<sub>P</sub> for L/D = 13 is 0.27 against the 0.26 needed. The model was over-optimistic as well. It assumed a = 1/3 everywhere, ignored tip and hub losses, relied on an assumed 85% efficiency factor, and its 0.31 prediction exceeded the ideal ceiling. A slight tip-speed-ratio mismatch cost at most 2% more.
 
 ### 7. Improvement and Next Iteration
 
-- **Redesign and remodel:** Size the blade from polars at Re = 20,000–30,000 and tune the twist for λ ≈ 5.1. Use full blade element momentum theory with the induction factors $a$ and $a'$ iterated at each station, and apply Prandtl tip and hub loss factors. With a factor of safety above 10, the new design can trade some structural margin for better aerodynamics, and it should aim for a power target with built-in margin to absorb modeling errors of this size.
+- **Redesign and remodel:** Size the blade from polars at Re = 20,000–30,000 and tune the twist for λ ≈ 5.1. Use full blade element momentum theory with the induction factors a and a′ iterated at each station, and apply Prandtl tip and hub loss factors. With a factor of safety above 10, the new design can trade some structural margin for better aerodynamics, and it should aim for a power target with built-in margin to absorb modeling errors of this size.
 - **Retest:** Test at several wind speeds, use finer brake steps between 1,200 and 1,400 rpm, and add a downstream pitot-static tube to measure the true induction factor.
+
 
 ## Conclusion
 
