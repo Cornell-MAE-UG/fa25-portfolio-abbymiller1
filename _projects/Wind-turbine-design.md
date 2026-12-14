@@ -58,27 +58,27 @@ We selected the SG6043 airfoil due to its relatively high lift-to-drag ratio at 
 
 Given this lift-to-drag ratio, we selected a rotational speed of 1200 rpm, corresponding to a tip-speed ratio of 4.47 and a predicted power coefficient of approximately 0.27. This was slightly above the power coefficient of 0.26 required to achieve our target power output. Knowing our target power and rotational speed, we calculated the required torque across all three blades:
 
-$$\omega = 1200\left(\frac{2\pi}{60}\right) = 125.7 \text{ rad/s}$$
-
-$$\tau_{req} = \frac{P}{\omega} = \frac{2}{125.7} = 15.9 \text{ N·mm}$$
+> ω = 1200 × (2π / 60) = 125.7 rad/s
+>
+> τ<sub>req</sub> = P / ω = 2 / 125.7 = 15.9 N·mm
 
 ### 2. Blade Span and Twist
 
 We opted to use the full 6 in allowable blade span to maximize the swept area of the turbine. Accounting for the 1 in radius of the existing hub, this resulted in a total rotor radius of 7 in. To determine the required blade twist, we first assumed an axial induction factor of 1/3 across the entire blade span, corresponding to the theoretical maximum power extraction for an ideal wind turbine. This resulted in an axial air velocity of 3.33 m/s at the rotor plane:
 
-$$V_a = (1 - a)V_\infty = \left(1 - \frac{1}{3}\right)(5) = 3.33 \text{ m/s}$$
+> V<sub>a</sub> = (1 − a)V<sub>∞</sub> = (1 − 1/3)(5) = 3.33 m/s
 
 We then divided the blade into radial sections and calculated the tangential velocity of the blade at each radius. Knowing both the axial air velocity and tangential blade velocity, we calculated the magnitude and direction of the relative air velocity at each section:
 
-$$V_t = \omega r$$
-
-$$W = \sqrt{V_a^2 + V_t^2}$$
-
-$$\phi = \tan^{-1}\left(\frac{V_a}{V_t}\right)$$
+> V<sub>t</sub> = ωr
+>
+> W = √(V<sub>a</sub>² + V<sub>t</sub>²)
+>
+> φ = tan⁻¹(V<sub>a</sub> / V<sub>t</sub>)
 
 Since the tangential velocity of the blade increases with radius while the assumed axial air velocity remains constant, the relative flow angle decreases from root to tip. To maintain a constant angle of attack of 5° along the blade span, we calculated the required pitch angle at each section by subtracting the desired angle of attack from the local relative flow angle:
 
-$$\beta(r) = \phi(r) - \alpha$$
+> β(r) = φ(r) − α
 
 The relative flow angle decreased from 46.2° at the root to 8.5° at the tip, resulting in a total blade twist of 37.7°.
 
@@ -86,19 +86,21 @@ The relative flow angle decreased from 46.2° at the root to 8.5° at the tip, r
 
 With the blade span and twist determined, we iterated on the chord distribution until our predicted shaft power reached 2 W. For each iteration, we calculated the chord length at each radial section. Using the local chord length, relative air velocity, and lift and drag coefficients, we calculated the aerodynamic forces acting on each section of the blade:
 
-$$dL = \frac{1}{2}\rho W^2 c\, C_L\, dr, \qquad dD = \frac{1}{2}\rho W^2 c\, C_D\, dr$$
+> dL = ½ ρ W² c C<sub>L</sub> dr
+>
+> dD = ½ ρ W² c C<sub>D</sub> dr
 
 Since only the tangential component of the aerodynamic force contributes to torque about the rotor axis, we resolved the lift and drag forces in the tangential direction:
 
-$$dF_t = dL\sin\phi - dD\cos\phi$$
+> dF<sub>t</sub> = dL sin φ − dD cos φ
 
 We then multiplied the tangential force acting on each section by its respective radius and summed the torque contributions across all three blades:
 
-$$\tau_{total} = 3\sum_{i=1}^{n} F_{t,i}\, r_i$$
+> τ<sub>total</sub> = 3 Σ<sub>i=1</sub><sup>n</sup> F<sub>t,i</sub> r<sub>i</sub>
 
 To account for additional aerodynamic and frictional losses, we assumed an overall efficiency of 85% when calculating the predicted shaft power:
 
-$$P_{shaft} = \eta\, \tau_{total}\, \omega$$
+> P<sub>shaft</sub> = η τ<sub>total</sub> ω
 
 Our final design consisted of a linear taper from a 2 in chord at the root to a 0.5 in chord at the tip. We chose a linear taper to keep the geometry simple while providing a larger cross-section near the root, where the bending moment was greatest. This geometry resulted in a predicted aerodynamic torque of 18.73 N·mm and a shaft power of approximately 2 W after accounting for the assumed efficiency.
 
@@ -108,17 +110,20 @@ To determine whether our final blade geometry satisfied the bending stress const
 
 Since the cross-sectional geometry varied along the blade span, we calculated the area moment of inertia, bending moment, and maximum bending stress at each radial section:
 
-$$I = \frac{bh^3}{12}$$
+> I = bh³ / 12
+>
+> M(r) = (w / 2)(R − r)²
+>
+> σ(r) = M(r)h / (2I)
 
-$$M(r) = \frac{w}{2}(R - r)^2$$
+Where w is the distributed aerodynamic load, R is the rotor radius, and r is the radial position of the section being evaluated. We then compared the maximum calculated bending stress of approximately 5.2 MPa to the flexural strength of Accura 25 to determine the minimum factor of safety of the blade:
 
-$$\sigma(r) = \frac{M(r)\,h}{2I}$$
-
-Where $w$ is the distributed aerodynamic load, $R$ is the rotor radius, and $r$ is the radial position of the section being evaluated. We then compared the maximum calculated bending stress of approximately 5.2 MPa to the flexural strength of Accura 25 to determine the minimum factor of safety of the blade:
-
-$$FOS = \frac{55 \text{ MPa}}{\sigma_{max}} = 10.5$$
+> FOS = 55 MPa / σ<sub>max</sub> = 10.5
 
 Although approximating the airfoil as a rectangular cross-section overestimates its area moment of inertia and consequently underestimates the bending stress, the large calculated factor of safety gave us confidence that the blades would withstand the expected aerodynamic loads. The final blade (Figure 1) meets the 6 in span and 2 in axial-depth limits.
+
+![Final Blade Design]({{ "/assets/images/wind_turbine_blade.png" | relative_url }}){:width="600px"}
+*Figure 1. Final Blade Design*
 
 ![Final Blade Design]({{ "/assets/images/blade_geometry.png" | relative_url }}){:width="600px"}
 *Figure 1. Final Blade Design*
