@@ -122,8 +122,6 @@ Where w is the distributed aerodynamic load, R is the rotor radius, and r is the
 
 Although approximating the airfoil as a rectangular cross-section overestimates its area moment of inertia and consequently underestimates the bending stress, the large calculated factor of safety gave us confidence that the blades would withstand the expected aerodynamic loads. The final blade (Figure 1) meets the 6 in span and 2 in axial-depth limits.
 
-![Final Blade Design]({{ "/assets/images/wind_turbine_blade.png" | relative_url }}){:width="600px"}
-*Figure 1. Final Blade Design*
 
 ![Final Blade Design]({{ "/assets/images/blade_geometry.png" | relative_url }}){:width="600px"}
 *Figure 1. Final Blade Design*
